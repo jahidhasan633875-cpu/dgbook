@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+<div class="container"></div>">
+    <h2>Book Management</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Title" class="form-control mb-2" value="{{ edit_book.title|default:'' }}">
+        <input type="text" name="author" placeholder="Author" class="form-control mb-2" value="{{ edit_book.author|default:'' }}">
+        <input type="text" name="category" placeholder="Category" class="form-control mb-2" value="{{ edit_book.category|default:'' }}">
+        <input type="date" name="published_date" class="form-control mb-2" value="{{ edit_book.published_date|default:'' }}">
+
+        <button class="btn btn-primary">Save</button>
+    </form>
+
+    <hr>
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+
+        {% for b in books %}
+        <tr>
+            <td>{{ b.title }}</td>
+            <td>{{ b.author }}</td>
+            <td>{{ b.category }}</td>
+            <td>{{ b.published_date }}</td>
+            <td>
+                <a href="/book/update/{{ b.id }}/" class="btn btn-warning btn-sm">Edit</a>
+                <a href="/book/delete/{{ b.id }}/" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+
+{% endblock body %}

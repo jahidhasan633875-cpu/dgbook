@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+
+<h2>Library Management</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Name" class="form-control mb-2" value="{{ edit_lib.name|default:'' }}">
+    <input type="text" name="location" placeholder="Location" class="form-control mb-2" value="{{ edit_lib.location|default:'' }}">
+    <input type="number" name="total_books" placeholder="Total Books" class="form-control mb-2" value="{{ edit_lib.total_books|default:'' }}">
+
+    <button class="btn btn-primary">Save</button>
+</form>
+
+<hr>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Location</th>
+        <th>Total Books</th>
+        <th>Action</th>
+    </tr>
+
+    {% for l in libraries %}
+    <tr>
+        <td>{{ l.name }}</td>
+        <td>{{ l.location }}</td>
+        <td>{{ l.total_books }}</td>
+        <td>
+            <a href="/library/update/{{ l.id }}/" class="btn btn-warning btn-sm">Edit</a>
+            <a href="/library/delete/{{ l.id }}/" class="btn btn-danger btn-sm">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+
+{% endblock body %}
